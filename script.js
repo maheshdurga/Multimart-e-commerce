@@ -365,9 +365,9 @@
       reviews: 440,
       popularity: 80,
       collections: ['new'],
-      image: 'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/rosewater-mist.jpg',
       images: [
-        'https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=900&q=80'
+        'assets/rosewater-mist.jpg'
       ],
       description: 'Refreshing alcohol-free rosewater and aloe vera mist to hydrate and calm skin anytime.',
       returnPolicy: '7-day replacement for damaged items'
@@ -505,9 +505,9 @@
       reviews: 690,
       popularity: 90,
       collections: ['trending', 'deals'],
-      image: 'https://images.unsplash.com/photo-1584990347449-a6c9e5e5e4b0?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/skillet.png',
       images: [
-        'https://images.unsplash.com/photo-1584990347449-a6c9e5e5e4b0?auto=format&fit=crop&w=900&q=80'
+        'assets/skillet.png'
       ],
       description: 'Even heat distribution with PFOA-free ceramic non-stick coating and induction-ready base.',
       returnPolicy: '14-day easy returns & replacement'
@@ -640,6 +640,7 @@
   const isCartPage = pageType === 'cart';
   const isWishlistPage = pageType === 'wishlist';
   const isCategoryPage = pageType === 'category';
+  const isContactPage = pageType === 'contact';
   const currentPageCategory = document.body.dataset.category || 'All';
 
   const state = {
@@ -796,6 +797,11 @@
     return `${BASE_PATH}product.html?id=${encodeURIComponent(id)}`;
   }
 
+  function resolveAssetUrl(url) {
+    if (!url || /^(https?:|data:|\/)/i.test(url)) return url;
+    return `${BASE_PATH}${url}`;
+  }
+
   function renderStarIcons(rating) {
     const full = Math.round(rating);
     return '&#9733;'.repeat(full) + '&#9734;'.repeat(Math.max(0, 5 - full));
@@ -879,7 +885,7 @@
         <div class="product-media">
           <a href="${detailUrl}" aria-label="View ${product.name}">
             <img
-              src="${product.image}"
+              src="${resolveAssetUrl(product.image)}"
               alt="${product.name}"
               loading="lazy"
               onerror="this.src='${FALLBACK_IMG}'"
@@ -2699,6 +2705,503 @@
   }
 
   /* ------------------------------------------------------------------------
+     10D. Auto-Playing Video Promo Grid (#autoplayPromoSection)
+     ------------------------------------------------------------------------ */
+  // Edit each tile's `videoUrl` (MP4 or WebM) and `mobileVideoUrl` (smaller file for mobile) below.
+  const AUTOPLAY_PROMO_VIDEOS = [
+    {
+      id: 'jackets',
+      tileClass: 'ap-tile--1',
+      category: 'Fashion',
+      categoryUrl: 'category/fashion.html',
+      label: 'Best offer',
+      title: 'JACKETS',
+      ctaText: 'Shop Now',
+      ctaStyle: 'pill',
+      videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-in-a-jacket-walking-down-a-city-street-34487-large.mp4',
+      mobileVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-in-a-jacket-walking-down-a-city-street-34487-small.mp4',
+      poster: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'smart-gadgets',
+      tileClass: 'ap-tile--2 ap-tile--dark',
+      category: 'Electronics',
+      categoryUrl: 'category/electronics.html',
+      label: 'New arrivals',
+      title: 'SMART GADGETS',
+      ctaText: 'Shop Now',
+      ctaStyle: 'gold',
+      videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-person-checking-a-smartwatch-on-their-wrist-42923-large.mp4',
+      mobileVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-person-checking-a-smartwatch-on-their-wrist-42923-small.mp4',
+      poster: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'fresh-groceries',
+      tileClass: 'ap-tile--3',
+      category: 'Grocery',
+      categoryUrl: 'category/grocery.html',
+      label: 'Buy 1 & Get 1 Free',
+      title: 'FRESH GROCERIES',
+      ctaText: 'Shop Now',
+      ctaStyle: 'link',
+      videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-fresh-vegetables-and-fruits-on-a-wooden-table-42874-large.mp4',
+      mobileVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-fresh-vegetables-and-fruits-on-a-wooden-table-42874-small.mp4',
+      poster: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'jeans',
+      tileClass: 'ap-tile--4',
+      category: 'Fashion',
+      categoryUrl: 'category/fashion.html',
+      label: 'New arrivals',
+      title: 'JEANS',
+      ctaText: 'Shop Now',
+      ctaStyle: 'pill',
+      videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-young-woman-walking-in-casual-denim-jeans-42915-large.mp4',
+      mobileVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-young-woman-walking-in-casual-denim-jeans-42915-small.mp4',
+      poster: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80'
+    }
+  ];
+
+  function getMuteIconSVG(isMuted) {
+    if (isMuted) {
+      return `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      `;
+    }
+    return `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    `;
+  }
+
+  function initAutoplayPromoSection() {
+    const grid = document.getElementById('autoplayPromoGrid');
+    const section = document.getElementById('autoplayPromoSection');
+    if (!grid || !section) return;
+
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = Boolean(connection && connection.saveData);
+    const isSmallOrSlow =
+      window.innerWidth <= 768 ||
+      (connection && (connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g'));
+
+    const skipVideoPlayback = prefersReducedMotion || saveData;
+
+    grid.innerHTML = AUTOPLAY_PROMO_VIDEOS.map((item) => {
+      const chosenSrc = isSmallOrSlow && item.mobileVideoUrl ? item.mobileVideoUrl : item.videoUrl;
+      const ctaHTML =
+        item.ctaStyle === 'gold'
+          ? `<span class="ap-cta-gold">${item.ctaText}</span>`
+          : item.ctaStyle === 'link'
+            ? `<span class="ap-cta-link">${item.ctaText} &#9656;</span>`
+            : `<span class="ap-cta-pill">${item.ctaText}</span>`;
+
+      const darkDecorHTML =
+        item.id === 'smart-gadgets'
+          ? `
+            <span class="ap-dark-accent-line" aria-hidden="true"></span>
+            <svg class="ap-sparkle ap-sparkle--tl" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" />
+            </svg>
+            <svg class="ap-sparkle ap-sparkle--br" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" />
+            </svg>
+          `
+          : '';
+
+      const titleLower = item.title.charAt(0) + item.title.slice(1).toLowerCase();
+
+      return `
+        <article class="ap-tile ${item.tileClass}" data-ap-id="${item.id}">
+          <a href="${item.categoryUrl}" class="ap-tile-link" aria-label="${item.title} — ${item.label}. Shop ${item.category}">
+            <img src="${item.poster}" alt="${item.title}" class="ap-poster" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+            ${
+              skipVideoPlayback
+                ? ''
+                : `
+              <video
+                class="ap-video"
+                src="${chosenSrc}"
+                poster="${item.poster}"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-hidden="true"
+              ></video>
+            `
+            }
+            <span class="ap-overlay" aria-hidden="true"></span>
+            ${darkDecorHTML}
+            <div class="ap-content">
+              <span class="ap-label">${item.label}</span>
+              <h3 class="ap-title">${item.title}</h3>
+              ${ctaHTML}
+            </div>
+          </a>
+          ${
+            skipVideoPlayback
+              ? ''
+              : `
+            <button
+              type="button"
+              class="ap-mute-btn"
+              data-ap-mute="${item.id}"
+              data-ap-title="${titleLower}"
+              aria-label="Unmute ${titleLower} video"
+            >
+              ${getMuteIconSVG(true)}
+            </button>
+          `
+          }
+        </article>
+      `;
+    }).join('');
+
+    const videos = Array.from(grid.querySelectorAll('.ap-video'));
+
+    // Hide video element cleanly if source fails to load so poster remains visible
+    videos.forEach((video) => {
+      video.addEventListener('error', () => {
+        video.style.display = 'none';
+      });
+    });
+
+    // Single-tile mute/unmute controller
+    grid.addEventListener('click', (e) => {
+      const muteBtn = e.target.closest('[data-ap-mute]');
+      if (!muteBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const targetTile = muteBtn.closest('.ap-tile');
+      const targetVideo = targetTile ? targetTile.querySelector('.ap-video') : null;
+      if (!targetVideo) return;
+
+      const willUnmute = targetVideo.muted;
+
+      // Mute all other videos first so only one tile has sound at a time
+      grid.querySelectorAll('.ap-tile').forEach((tile) => {
+        const vid = tile.querySelector('.ap-video');
+        const btn = tile.querySelector('[data-ap-mute]');
+        if (vid && btn) {
+          vid.muted = true;
+          btn.innerHTML = getMuteIconSVG(true);
+          btn.setAttribute('aria-label', `Unmute ${btn.dataset.apTitle} video`);
+        }
+      });
+
+      if (willUnmute) {
+        targetVideo.muted = false;
+        targetVideo.play().catch(() => {});
+        muteBtn.innerHTML = getMuteIconSVG(false);
+        muteBtn.setAttribute('aria-label', `Mute ${muteBtn.dataset.apTitle} video`);
+      }
+    });
+
+    // IntersectionObserver: stagger reveal once + play/pause videos on visibility
+    if ('IntersectionObserver' in window) {
+      const visibilityObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              grid.classList.add('is-visible');
+              videos.forEach((vid) => {
+                if (vid.style.display !== 'none') {
+                  vid.play().catch(() => {});
+                }
+              });
+            } else {
+              videos.forEach((vid) => vid.pause());
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      visibilityObserver.observe(section);
+    } else {
+      grid.classList.add('is-visible');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     10E. Main Navigation Menu, Mega Menu & Scroll Spy
+     ------------------------------------------------------------------------ */
+  function initMainNavigation() {
+    const shopMenuItem = document.getElementById('shopMenuItem');
+    const shopMenuBtn = document.getElementById('shopMenuBtn');
+    const megaMenu = document.getElementById('shopMegaMenu');
+    const mainNavBar = document.getElementById('mainNavBar');
+    const mobileAccBtn = document.getElementById('mobileShopAccordionBtn');
+    const mobileAccPanel = document.getElementById('mobileShopAccordionPanel');
+
+    let hoverCloseTimer = null;
+
+    function openMegaMenu() {
+      if (!megaMenu || !shopMenuBtn) return;
+      clearTimeout(hoverCloseTimer);
+      megaMenu.hidden = false;
+      requestAnimationFrame(() => {
+        megaMenu.classList.add('is-open');
+      });
+      shopMenuBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMegaMenu(returnFocus = false) {
+      if (!megaMenu || !shopMenuBtn || megaMenu.hidden) return;
+      megaMenu.classList.remove('is-open');
+      megaMenu.hidden = true;
+      shopMenuBtn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) shopMenuBtn.focus();
+    }
+
+    if (shopMenuBtn && megaMenu && mainNavBar) {
+      const isDesktopHover = () => window.matchMedia('(hover: hover) and (min-width: 769px)').matches;
+
+      if (shopMenuItem) {
+        shopMenuItem.addEventListener('mouseenter', () => {
+          if (isDesktopHover()) openMegaMenu();
+        });
+        shopMenuItem.addEventListener('mouseleave', () => {
+          if (isDesktopHover()) {
+            hoverCloseTimer = setTimeout(() => closeMegaMenu(false), 140);
+          }
+        });
+      }
+
+      megaMenu.addEventListener('mouseenter', () => {
+        if (isDesktopHover()) clearTimeout(hoverCloseTimer);
+      });
+      megaMenu.addEventListener('mouseleave', () => {
+        if (isDesktopHover()) {
+          hoverCloseTimer = setTimeout(() => closeMegaMenu(false), 140);
+        }
+      });
+
+      shopMenuBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (megaMenu.hidden) openMegaMenu();
+        else closeMegaMenu(false);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!megaMenu.hidden && !mainNavBar.contains(e.target)) {
+          closeMegaMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !megaMenu.hidden) {
+          closeMegaMenu(true);
+        }
+      });
+
+      // Arrow-key navigation inside the mega menu
+      megaMenu.addEventListener('keydown', (e) => {
+        const links = Array.from(megaMenu.querySelectorAll('a'));
+        const idx = links.indexOf(document.activeElement);
+        if (idx === -1) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          links[(idx + 1) % links.length].focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          links[(idx - 1 + links.length) % links.length].focus();
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const cols = Array.from(megaMenu.querySelectorAll('.mega-menu-col'));
+          const currentCol = document.activeElement.closest('.mega-menu-col');
+          const colIdx = cols.indexOf(currentCol);
+          if (colIdx !== -1) {
+            e.preventDefault();
+            const nextColIdx = e.key === 'ArrowRight'
+              ? (colIdx + 1) % cols.length
+              : (colIdx - 1 + cols.length) % cols.length;
+            const firstLink = cols[nextColIdx].querySelector('a');
+            if (firstLink) firstLink.focus();
+          }
+        }
+      });
+    }
+
+    // Mobile Drawer "Shop" Accordion
+    if (mobileAccBtn && mobileAccPanel) {
+      mobileAccBtn.addEventListener('click', () => {
+        const expanded = mobileAccBtn.getAttribute('aria-expanded') === 'true';
+        mobileAccBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileAccPanel.hidden = expanded;
+      });
+    }
+
+    // Highlight active nav link when scrolling through sections
+    if (isHomePage && 'IntersectionObserver' in window) {
+      const navLinks = Array.from(document.querySelectorAll('.main-nav-link[data-nav-target]'));
+      const sectionIds = navLinks.map((l) => l.dataset.navTarget);
+      const observedSections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveNav(targetId) {
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.dataset.navTarget === targetId);
+        });
+      }
+
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      );
+
+      observedSections.forEach((sec) => spyObserver.observe(sec));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     10F. Dedicated Contact Page (contact.html)
+     ------------------------------------------------------------------------ */
+  function initContactPage() {
+    if (!isContactPage) return;
+
+    const form = document.getElementById('contactForm');
+    const successBox = document.getElementById('contactSuccessBox');
+    const anotherBtn = document.getElementById('contactAnotherBtn');
+    const submitBtn = document.getElementById('contactSubmitBtn');
+
+    const nameInput = document.getElementById('contactName');
+    const emailInput = document.getElementById('contactEmail');
+    const phoneInput = document.getElementById('contactPhone');
+    const subjectSelect = document.getElementById('contactSubject');
+    const orderWrap = document.getElementById('contactOrderWrap');
+    const messageInput = document.getElementById('contactMessage');
+    const honeypotInput = document.getElementById('contactWebsite');
+
+    const nameError = document.getElementById('contactNameError');
+    const emailError = document.getElementById('contactEmailError');
+    const phoneError = document.getElementById('contactPhoneError');
+    const messageError = document.getElementById('contactMessageError');
+
+    if (!form) return;
+
+    let isSubmitting = false;
+
+    function toggleOrderField() {
+      if (!subjectSelect || !orderWrap) return;
+      const val = subjectSelect.value;
+      orderWrap.hidden = val !== 'Order issue' && val !== 'Delivery';
+    }
+
+    function setFieldError(input, errorEl, msg) {
+      if (!input || !errorEl) return;
+      if (msg) {
+        input.setAttribute('aria-invalid', 'true');
+        errorEl.textContent = msg;
+      } else {
+        input.removeAttribute('aria-invalid');
+        errorEl.textContent = '';
+      }
+    }
+
+    toggleOrderField();
+    if (subjectSelect) {
+      subjectSelect.addEventListener('change', toggleOrderField);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      // Honeypot check: silently ignore bot submissions
+      if (honeypotInput && honeypotInput.value.trim() !== '') {
+        return;
+      }
+
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const phoneRaw = phoneInput.value.trim();
+      const phoneDigits = phoneRaw.replace(/[\s+\-()]/g, '');
+      const msgVal = messageInput.value.trim();
+
+      let hasError = false;
+
+      if (!nameVal) {
+        setFieldError(nameInput, nameError, 'Please enter your name.');
+        hasError = true;
+      } else {
+        setFieldError(nameInput, nameError, '');
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+        hasError = true;
+      } else {
+        setFieldError(emailInput, emailError, '');
+      }
+
+      if (phoneRaw && !/^\d{7,15}$/.test(phoneDigits)) {
+        setFieldError(phoneInput, phoneError, 'Enter 7 to 15 digits only.');
+        hasError = true;
+      } else {
+        setFieldError(phoneInput, phoneError, '');
+      }
+
+      if (msgVal.length < 10) {
+        setFieldError(messageInput, messageError, 'Message must be at least 10 characters.');
+        hasError = true;
+      } else {
+        setFieldError(messageInput, messageError, '');
+      }
+
+      if (hasError) return;
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      // Connect a real backend endpoint or email service (e.g., fetch('/api/contact', ...)) here
+      setTimeout(() => {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+        form.hidden = true;
+        if (successBox) successBox.hidden = false;
+      }, 950);
+    });
+
+    if (anotherBtn) {
+      anotherBtn.addEventListener('click', () => {
+        form.reset();
+        toggleOrderField();
+        [
+          [nameInput, nameError],
+          [emailInput, emailError],
+          [phoneInput, phoneError],
+          [messageInput, messageError]
+        ].forEach(([inp, err]) => setFieldError(inp, err, ''));
+        if (successBox) successBox.hidden = true;
+        form.hidden = false;
+        nameInput.focus();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      11. Event Listeners
      ------------------------------------------------------------------------ */
   function bindEvents() {
@@ -3073,6 +3576,8 @@
     } else if (isCategoryPage) {
       renderCategories();
       initCategoryPage();
+    } else if (isContactPage) {
+      initContactPage();
     } else {
       applyInitialUrlFilters();
       renderCategories();
@@ -3081,10 +3586,12 @@
       initBentoRevealObserver();
       initVideoSection();
       initReviewsMarquee();
+      initAutoplayPromoSection();
     }
     updateHeaderBadges();
     updateAccountUI();
     bindEvents();
+    initMainNavigation();
   }
 
   document.addEventListener('DOMContentLoaded', init);

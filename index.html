@@ -11,6 +11,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="blogs.css" />
 </head>
 <body>
   <!-- Top Announcement Strip -->
@@ -122,6 +123,106 @@
         </button>
       </form>
     </div>
+
+    <!-- Main Navigation Menu Bar -->
+    <nav class="main-nav-bar" id="mainNavBar" aria-label="Main">
+      <div class="container main-nav-inner">
+        <ul class="main-nav-list" id="mainNavList">
+          <li class="main-nav-item">
+            <a href="#top" class="main-nav-link active" data-nav-target="top">Home</a>
+          </li>
+          <li class="main-nav-item main-nav-item--shop" id="shopMenuItem">
+            <button
+              type="button"
+              class="main-nav-link main-nav-shop-btn"
+              id="shopMenuBtn"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="shopMegaMenu"
+            >
+              <span>Shop</span>
+              <span class="nav-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+          </li>
+          <li class="main-nav-item">
+            <a href="category/fashion.html" class="main-nav-link">Fashion</a>
+          </li>
+          <li class="main-nav-item">
+            <a href="category/electronics.html" class="main-nav-link">Electronics</a>
+          </li>
+          <li class="main-nav-item">
+            <a href="category/grocery.html" class="main-nav-link">Groceries</a>
+          </li>
+          <li class="main-nav-item">
+            <a href="category/home-living.html" class="main-nav-link">Home &amp; Living</a>
+          </li>
+          <li class="main-nav-item">
+            <a href="#topDealsSection" class="main-nav-link" data-nav-target="topDealsSection">
+              <span>Top Deals</span>
+              <span class="nav-hot-badge">HOT</span>
+            </a>
+          </li>
+          <li class="main-nav-item">
+            <a href="#bestSellersSection" class="main-nav-link" data-nav-target="bestSellersSection">Best Sellers</a>
+          </li>
+          <li class="main-nav-item">
+            <a href="#videoSection" class="main-nav-link" data-nav-target="videoSection">Videos</a>
+          </li>
+          <li class="main-nav-item">
+            <a href="contact.html" class="main-nav-link">Contact</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Shop Mega Menu Dropdown -->
+      <div class="mega-menu" id="shopMegaMenu" role="region" aria-label="Shop categories" hidden>
+        <div class="container">
+          <div class="mega-menu-grid">
+            <div class="mega-menu-col">
+              <h4>Fashion</h4>
+              <ul>
+                <li><a href="category/fashion.html">Men</a></li>
+                <li><a href="category/fashion.html">Women</a></li>
+                <li><a href="category/fashion.html">Kids</a></li>
+                <li><a href="category/fashion.html">Jackets</a></li>
+                <li><a href="category/fashion.html">Jeans</a></li>
+                <li><a href="category/footwear.html">Sneakers</a></li>
+              </ul>
+            </div>
+            <div class="mega-menu-col">
+              <h4>Electronics</h4>
+              <ul>
+                <li><a href="category/electronics.html">Smartphones</a></li>
+                <li><a href="category/electronics.html">Headphones</a></li>
+                <li><a href="category/electronics.html">Smart Watches</a></li>
+                <li><a href="category/electronics.html">Laptops</a></li>
+                <li><a href="category/electronics.html">Gadgets</a></li>
+              </ul>
+            </div>
+            <div class="mega-menu-col">
+              <h4>Groceries</h4>
+              <ul>
+                <li><a href="category/grocery.html">Fruits &amp; Vegetables</a></li>
+                <li><a href="category/grocery.html">Dairy &amp; Eggs</a></li>
+                <li><a href="category/grocery.html">Snacks</a></li>
+                <li><a href="category/grocery.html">Beverages</a></li>
+                <li><a href="category/grocery.html">Pantry Staples</a></li>
+              </ul>
+            </div>
+            <div class="mega-menu-col">
+              <h4>Home &amp; Living</h4>
+              <ul>
+                <li><a href="category/home-living.html">Furniture</a></li>
+                <li><a href="category/home-living.html">Lighting</a></li>
+                <li><a href="category/home-living.html">Decor</a></li>
+                <li><a href="category/home-living.html">Kitchen</a></li>
+                <li><a href="category/home-living.html">Candles</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <!-- Mobile Navigation Drawer -->
@@ -136,16 +237,57 @@
         </svg>
       </button>
     </div>
-    <nav class="mobile-drawer-nav">
+    <nav class="mobile-drawer-nav" aria-label="Mobile Main">
+      <p class="drawer-section-title">Menu</p>
+      <ul class="mobile-nav-list mobile-main-list">
+        <li><a href="#top" class="mobile-nav-link mobile-tap-target">Home</a></li>
+        <li>
+          <button
+            type="button"
+            class="mobile-nav-link mobile-tap-target mobile-accordion-btn"
+            id="mobileShopAccordionBtn"
+            aria-expanded="false"
+            aria-controls="mobileShopAccordionPanel"
+          >
+            <span>Shop</span>
+            <span class="nav-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="mobile-accordion-panel" id="mobileShopAccordionPanel" hidden>
+            <div class="mobile-acc-group">
+              <strong>Fashion</strong>
+              <a href="category/fashion.html">Men, Women, Kids, Jackets, Jeans</a>
+              <a href="category/footwear.html">Sneakers &amp; Footwear</a>
+            </div>
+            <div class="mobile-acc-group">
+              <strong>Electronics</strong>
+              <a href="category/electronics.html">Smartphones, Headphones, Smart Watches, Laptops</a>
+            </div>
+            <div class="mobile-acc-group">
+              <strong>Groceries</strong>
+              <a href="category/grocery.html">Fruits, Dairy, Snacks, Beverages, Pantry</a>
+            </div>
+            <div class="mobile-acc-group">
+              <strong>Home &amp; Living</strong>
+              <a href="category/home-living.html">Furniture, Lighting, Decor, Kitchen, Candles</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="category/fashion.html" class="mobile-nav-link mobile-tap-target">Fashion</a></li>
+        <li><a href="category/electronics.html" class="mobile-nav-link mobile-tap-target">Electronics</a></li>
+        <li><a href="category/grocery.html" class="mobile-nav-link mobile-tap-target">Groceries</a></li>
+        <li><a href="category/home-living.html" class="mobile-nav-link mobile-tap-target">Home &amp; Living</a></li>
+        <li>
+          <a href="#topDealsSection" class="mobile-nav-link mobile-tap-target">
+            <span>Top Deals</span>
+            <span class="nav-hot-badge">HOT</span>
+          </a>
+        </li>
+        <li><a href="#bestSellersSection" class="mobile-nav-link mobile-tap-target">Best Sellers</a></li>
+        <li><a href="#videoSection" class="mobile-nav-link mobile-tap-target">Videos</a></li>
+        <li><a href="contact.html" class="mobile-nav-link mobile-tap-target">Contact</a></li>
+      </ul>
       <p class="drawer-section-title">Shop by Category</p>
       <ul id="mobileCategoryList" class="mobile-nav-list"></ul>
-      <p class="drawer-section-title">Quick Links</p>
-      <ul class="mobile-nav-list">
-        <li><a href="#trendingSection" class="mobile-nav-link">Trending Products</a></li>
-        <li><a href="#bestSellersSection" class="mobile-nav-link">Best Sellers</a></li>
-        <li><a href="#topDealsSection" class="mobile-nav-link">Top Deals</a></li>
-        <li><a href="#catalogSection" class="mobile-nav-link">All Products</a></li>
-      </ul>
     </nav>
   </aside>
 
@@ -527,6 +669,13 @@
       </div>
     </section>
 
+    <!-- Auto-Playing Video Promo Grid Section -->
+    <section class="ap-video-section" id="autoplayPromoSection" aria-label="Featured Video Promotions">
+      <div class="container">
+        <div class="ap-promo-grid" id="autoplayPromoGrid"></div>
+      </div>
+    </section>
+
     <!-- Full Filterable & Searchable Catalog -->
     <section class="catalog-section section-alt" id="catalogSection">
       <div class="container">
@@ -578,6 +727,21 @@
           <p>Try adjusting your search term, category, or price filter.</p>
           <button type="button" class="btn btn-primary" id="emptyResetBtn">Clear All Filters</button>
         </div>
+      </div>
+    </section>
+
+    <!-- From Our Blog Section -->
+    <section class="blog-section" id="homeBlogSection" aria-label="From Our Blog">
+      <div class="container">
+        <div class="blog-section-header">
+          <div>
+            <span class="blog-eyebrow">LATEST ARTICLES</span>
+            <h2>From Our Blog</h2>
+            <p class="section-subtitle">Discover shopping tips, trends, guides, and inspiration.</p>
+          </div>
+          <a href="blogs.html" class="view-all-btn">View All Blogs &rarr;</a>
+        </div>
+        <div class="blog-grid" id="homeBlogsGrid"></div>
       </div>
     </section>
 
@@ -744,5 +908,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
+  <script src="blogs.js"></script>
 </body>
 </html>
