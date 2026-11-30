@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -41,14 +41,7 @@
         </button>
 
         <a href="#top" class="brand-logo" aria-label="MultiMart Home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
-            </svg>
-          </span>
-          <span class="brand-text">Multi<span>Mart</span></span>
+          <img src="assets/logo.png" alt="MultiMart — Everything in one place" class="brand-logo-img" />
         </a>
       </div>
 
@@ -135,7 +128,7 @@
   <div class="drawer-backdrop" id="mobileMenuBackdrop" hidden></div>
   <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="drawer-header">
-      <span class="brand-text">Multi<span>Mart</span></span>
+      <img src="assets/logo.png" alt="MultiMart — Everything in one place" class="brand-logo-img" />
       <button type="button" class="icon-btn" id="closeMobileMenuBtn" aria-label="Close menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
@@ -329,20 +322,182 @@
           </div>
           <button type="button" class="view-all-btn" data-view-collection="bestsellers">View All &rarr;</button>
         </div>
-        <div class="product-grid" id="bestSellersGrid"></div>
+        <div class="bento-grid" id="bestSellersGrid"></div>
       </div>
     </section>
 
-    <section class="product-section" id="recommendedSection">
+    <!-- Video & Promo Showcase Section -->
+    <section class="video-section" id="videoSection" aria-label="See Multi Mart in action">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Recommended For You</h2>
-            <p class="section-subtitle">Handpicked essentials tailored for everyday value and quality.</p>
-          </div>
-          <button type="button" class="view-all-btn" data-view-collection="recommended">View All &rarr;</button>
+        <div class="video-header">
+          <h2>See Multi Mart in action</h2>
+          <p class="section-subtitle">A quick look at how shopping works with us.</p>
         </div>
-        <div class="product-grid" id="recommendedGrid"></div>
+
+        <!-- 4-Tile Promo Banner Grid -->
+        <div class="promo-bento-grid" id="promoBentoGrid">
+          <!-- Tile 1: Men Shirt (Large, Col 1, Rows 1-2) -->
+          <article class="promo-bento-tile promo-bento-tile--main">
+            <div class="promo-bento-text">
+              <span class="promo-bento-label">Clearance</span>
+              <h3>Men Shirt</h3>
+              <p class="promo-bento-price">from $28.99</p>
+              <a href="category/fashion.html" class="promo-bento-btn">Shop Now</a>
+            </div>
+            <div class="promo-bento-media">
+              <img
+                src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+                alt="Men Shirt collection"
+                loading="lazy"
+              />
+            </div>
+            <button
+              type="button"
+              class="promo-main-play-btn"
+              id="mainVideoPlayBtn"
+              aria-label="Play video: See Multi Mart in action"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="7 4 20 12 7 20 7 4" />
+              </svg>
+            </button>
+          </article>
+
+          <!-- Tile 2: Latest Hoodies (Col 2, Row 1) -->
+          <article class="promo-bento-tile promo-bento-tile--mid-top">
+            <div class="promo-bento-text">
+              <span class="promo-bento-label">New Arrivals</span>
+              <h3>Latest Hoodies</h3>
+              <p class="promo-bento-price">from $34.50</p>
+              <a href="category/fashion.html" class="promo-bento-btn">Shop Now</a>
+            </div>
+            <div class="promo-bento-media">
+              <img
+                src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
+                alt="Latest Hoodies collection"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <!-- Tile 3: Smart Watch (Col 2, Row 2) -->
+          <article class="promo-bento-tile promo-bento-tile--mid-bottom">
+            <div class="promo-bento-text">
+              <span class="promo-bento-label">Tech Deals</span>
+              <h3>Smart Watch</h3>
+              <p class="promo-bento-price">from $49.50</p>
+              <a href="category/electronics.html" class="promo-bento-btn">Shop Now</a>
+            </div>
+            <div class="promo-bento-media">
+              <img
+                src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=600&q=80"
+                alt="Smart Watch collection"
+                loading="lazy"
+              />
+            </div>
+          </article>
+
+          <!-- Tile 4: Woman Shoes (Tall, Col 3, Rows 1-2) -->
+          <article class="promo-bento-tile promo-bento-tile--tall">
+            <div class="promo-bento-media">
+              <img
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+                alt="Woman Shoes collection"
+                loading="lazy"
+              />
+            </div>
+            <div class="promo-bento-text">
+              <span class="promo-bento-label">Trending</span>
+              <h3>Woman Shoes</h3>
+              <p class="promo-bento-price">from $39.99</p>
+              <a href="category/footwear.html" class="promo-bento-btn">Shop Now</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Related Videos Row -->
+        <div class="related-videos-wrap">
+          <h3 class="related-videos-heading">Related videos</h3>
+          <div class="related-videos-grid" id="relatedVideosGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards & Recognition Section -->
+    <section class="awards-section" id="awardsSection" aria-label="Awards and Recognition">
+      <div class="container">
+        <div class="awards-header">
+          <span class="awards-eyebrow">OUR ACHIEVEMENTS</span>
+          <h2>Awards &amp; Recognition</h2>
+          <p class="section-subtitle">
+            Recognized for our commitment to quality, customer satisfaction, and a better shopping experience.
+          </p>
+        </div>
+
+        <div class="awards-grid">
+          <article class="award-card">
+            <div class="award-top">
+              <span class="award-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+              </span>
+              <span class="award-year">2026</span>
+            </div>
+            <h3 class="award-title">Best Shopping Experience</h3>
+            <p class="award-desc">Recognized for creating a smooth and convenient shopping experience.</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top">
+              <span class="award-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </span>
+              <span class="award-year">2026</span>
+            </div>
+            <h3 class="award-title">Customer Choice Award</h3>
+            <p class="award-desc">Celebrating customer trust and satisfaction.</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top">
+              <span class="award-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </span>
+              <span class="award-year">2025</span>
+            </div>
+            <h3 class="award-title">Excellence in Service</h3>
+            <p class="award-desc">Recognized for quality service and customer support.</p>
+          </article>
+
+          <article class="award-card">
+            <div class="award-top">
+              <span class="award-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" />
+                  <path d="M11 12 5.12 2.2" />
+                  <path d="m13 12 5.88-9.8" />
+                  <path d="M8 7h8" />
+                  <circle cx="12" cy="17" r="5" />
+                  <path d="M12 18v-2h-.5" />
+                </svg>
+              </span>
+              <span class="award-year">2025</span>
+            </div>
+            <h3 class="award-title">Trusted Shopping Platform</h3>
+            <p class="award-desc">Recognizing our commitment to reliable online shopping.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -425,6 +580,26 @@
         </div>
       </div>
     </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section" id="reviewsSection" aria-label="Customer Reviews">
+      <div class="container">
+        <div class="reviews-header">
+          <span class="reviews-eyebrow">WHAT PEOPLE SAY</span>
+          <h2>Loved by Thousands of Shoppers</h2>
+          <p class="section-subtitle">Real reviews from real customers who shop with us every day.</p>
+        </div>
+      </div>
+
+      <div class="reviews-marquee-wrap">
+        <div class="reviews-marquee-row">
+          <div class="reviews-marquee-track reviews-marquee-track--left" id="reviewsRow1"></div>
+        </div>
+        <div class="reviews-marquee-row">
+          <div class="reviews-marquee-track reviews-marquee-track--right" id="reviewsRow2"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -433,14 +608,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#top" class="brand-logo footer-logo">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <path d="M16 10a4 4 0 0 1-8 0" />
-              </svg>
-            </span>
-            <span class="brand-text">Multi<span>Mart</span></span>
+            <img src="assets/logo.png" alt="MultiMart — Everything in one place" class="brand-logo-img" />
           </a>
           <p class="footer-desc">
             Your trusted destination for everyday fashion, electronics, home essentials, and unbeatable daily deals.
@@ -544,6 +712,31 @@
         </button>
       </div>
       <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="modal-backdrop video-modal-backdrop" id="videoModalBackdrop" hidden>
+    <div class="modal-dialog video-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="modal-header">
+        <h3 id="videoModalTitle">Video</h3>
+        <button type="button" class="icon-btn" id="closeVideoModal" aria-label="Close video modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="video-modal-body">
+        <div class="video-modal-player-col">
+          <div class="video-modal-stage" id="videoModalStage"></div>
+          <p class="video-modal-meta" id="videoModalMeta"></p>
+        </div>
+        <aside class="video-up-next" aria-label="Up next videos">
+          <h4>Up next</h4>
+          <div class="up-next-list" id="videoUpNextList"></div>
+        </aside>
+      </div>
     </div>
   </div>
 

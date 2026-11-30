@@ -932,12 +932,109 @@
     `;
   }
 
+  function createBentoTileHTML(product, isFeature) {
+    const discount = getDiscountPercent(product.price, product.originalPrice);
+    const isWishlisted = state.wishlist.includes(product.id);
+    const detailUrl = getProductUrl(product.id);
+
+    return `
+      <article class="bento-tile ${isFeature ? 'bento-tile--feature' : ''}" data-product-id="${product.id}">
+        <a href="${detailUrl}" class="bento-tile-link" aria-label="${product.name}, ${formatCurrency(product.price)}">
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            class="bento-tile-img"
+            loading="lazy"
+            onerror="this.src='${FALLBACK_IMG}'"
+          />
+          <span class="bento-gradient" aria-hidden="true"></span>
+        </a>
+
+        ${discount > 0 ? `<span class="discount-badge">${discount}% OFF</span>` : ''}
+
+        <button
+          type="button"
+          class="wishlist-toggle ${isWishlisted ? 'active' : ''}"
+          data-wishlist-toggle="${product.id}"
+          aria-label="${isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}"
+          aria-pressed="${isWishlisted}"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        </button>
+
+        <div class="bento-bottom-left">
+          <div class="bento-pill">
+            <span class="bento-pill-label">${isFeature ? product.name : product.category}</span>
+            <span class="bento-pill-price">${formatCurrency(product.price)}</span>
+            ${
+              isFeature && product.originalPrice > product.price
+                ? `<span class="bento-pill-old">${formatCurrency(product.originalPrice)}</span>`
+                : ''
+            }
+          </div>
+          ${
+            isFeature
+              ? `
+            <div class="bento-rating-chip">
+              <span class="bento-rating-star" aria-hidden="true">&#9733;</span>
+              <span>${product.rating.toFixed(1)}</span>
+              <span class="bento-rating-reviews">(${product.reviews.toLocaleString()})</span>
+            </div>
+          `
+              : ''
+          }
+        </div>
+
+        <button
+          type="button"
+          class="bento-add-btn"
+          data-add-cart="${product.id}"
+          aria-label="Add ${product.name} to cart"
+          title="Add to Cart"
+        >+</button>
+      </article>
+    `;
+  }
+
+  function renderBestSellersBento() {
+    if (!dom.bestSellersGrid) return;
+    const featureItem = getProductById(3);
+    const existingFour = PRODUCTS.filter((p) => p.collections.includes('bestsellers') && p.id !== 3).slice(0, 4);
+    const bentoItems = featureItem ? [featureItem, ...existingFour] : PRODUCTS.filter((p) => p.collections.includes('bestsellers')).slice(0, 5);
+
+    dom.bestSellersGrid.innerHTML = bentoItems
+      .map((product, index) => createBentoTileHTML(product, index === 0))
+      .join('');
+  }
+
+  function initBentoRevealObserver() {
+    if (!dom.bestSellersGrid) return;
+    if (!('IntersectionObserver' in window)) {
+      dom.bestSellersGrid.classList.add('is-visible');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            dom.bestSellersGrid.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(dom.bestSellersGrid);
+  }
+
   function renderCuratedSections() {
     if (isProductPage) return;
     const sections = [
       { key: 'trending', el: dom.trendingGrid },
-      { key: 'bestsellers', el: dom.bestSellersGrid },
-      { key: 'recommended', el: dom.recommendedGrid },
       { key: 'new', el: dom.newArrivalsGrid },
       { key: 'deals', el: dom.topDealsGrid }
     ];
@@ -947,6 +1044,8 @@
       const items = PRODUCTS.filter((p) => p.collections.includes(key)).slice(0, 4);
       el.innerHTML = items.map(createProductCardHTML).join('');
     });
+
+    renderBestSellersBento();
   }
 
   function getFilteredProducts() {
@@ -2244,6 +2343,362 @@
   }
 
   /* ------------------------------------------------------------------------
+     10B. Promo Grid, Related Videos & Video Modal (#videoSection)
+     ------------------------------------------------------------------------ */
+  // Replace `url` with a YouTube embed URL (with ?autoplay=1) or a local MP4 path (with type: 'mp4')
+  const MAIN_VIDEO = {
+    id: 'main',
+    title: 'See Multi Mart in action',
+    subtitle: 'Product showcase & shopping walkthrough',
+    duration: '1:50',
+    type: 'youtube', // 'youtube' | 'mp4'
+    url: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+    thumbnail: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=640&q=80'
+  };
+
+  // Related videos array — edit titles, thumbnails, durations, or URLs here
+  const RELATED_VIDEOS = [
+    {
+      id: 'rel-1',
+      title: 'How to place your first order',
+      subtitle: 'Shopping guide',
+      duration: '2:15',
+      type: 'youtube',
+      url: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+      thumbnail: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=640&q=80'
+    },
+    {
+      id: 'rel-2',
+      title: 'Fast delivery explained',
+      subtitle: 'Delivery & shipping',
+      duration: '1:45',
+      type: 'youtube',
+      url: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+      thumbnail: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=640&q=80'
+    },
+    {
+      id: 'rel-3',
+      title: 'Easy returns and refunds',
+      subtitle: 'Customer care',
+      duration: '2:30',
+      type: 'youtube',
+      url: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+      thumbnail: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=640&q=80'
+    },
+    {
+      id: 'rel-4',
+      title: 'Top picks of the week',
+      subtitle: 'Product guide',
+      duration: '3:10',
+      type: 'youtube',
+      url: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0',
+      thumbnail: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=640&q=80'
+    }
+  ];
+
+  function initVideoSection() {
+    const promoGrid = document.getElementById('promoBentoGrid');
+    const relatedGrid = document.getElementById('relatedVideosGrid');
+    const mainPlayBtn = document.getElementById('mainVideoPlayBtn');
+
+    const modalBackdrop = document.getElementById('videoModalBackdrop');
+    const modalTitle = document.getElementById('videoModalTitle');
+    const modalStage = document.getElementById('videoModalStage');
+    const modalMeta = document.getElementById('videoModalMeta');
+    const upNextList = document.getElementById('videoUpNextList');
+    const closeModalBtn = document.getElementById('closeVideoModal');
+
+    if (relatedGrid) {
+      relatedGrid.innerHTML = RELATED_VIDEOS.map(
+        (vid) => `
+        <button
+          type="button"
+          class="related-video-card"
+          data-video-id="${vid.id}"
+          aria-label="Play video: ${vid.title}"
+        >
+          <span class="related-thumb-wrap">
+            <img src="${vid.thumbnail}" alt="${vid.title}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+            <span class="related-play-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="7 4 20 12 7 20 7 4" />
+              </svg>
+            </span>
+            <span class="related-duration-badge">${vid.duration}</span>
+          </span>
+          <span class="related-video-title">${vid.title}</span>
+          <span class="related-video-sub">${vid.subtitle}</span>
+        </button>
+      `
+      ).join('');
+    }
+
+    // Scroll-reveal observer for Promo Grid & Related Videos
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      if (promoGrid) revealObserver.observe(promoGrid);
+      if (relatedGrid) revealObserver.observe(relatedGrid);
+    } else {
+      if (promoGrid) promoGrid.classList.add('is-visible');
+      if (relatedGrid) relatedGrid.classList.add('is-visible');
+    }
+
+    if (!modalBackdrop || !modalStage || !closeModalBtn) return;
+
+    let lastFocusedTrigger = null;
+
+    function getVideoById(id) {
+      if (id === MAIN_VIDEO.id) return MAIN_VIDEO;
+      return RELATED_VIDEOS.find((v) => v.id === id);
+    }
+
+    function loadVideoIntoModal(video) {
+      if (!video) return;
+      modalTitle.textContent = video.title;
+      modalMeta.textContent = `${video.subtitle} • ${video.duration}`;
+      modalStage.innerHTML = '';
+
+      if (video.type === 'mp4') {
+        const videoEl = document.createElement('video');
+        videoEl.className = 'video-embed';
+        videoEl.src = video.url;
+        videoEl.title = video.title;
+        videoEl.controls = true;
+        videoEl.autoplay = true;
+        videoEl.playsInline = true;
+        modalStage.appendChild(videoEl);
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'video-embed';
+        iframe.src = video.url;
+        iframe.title = video.title;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+        iframe.allowFullscreen = true;
+        modalStage.appendChild(iframe);
+      }
+
+      if (upNextList) {
+        const otherVideos = RELATED_VIDEOS.filter((v) => v.id !== video.id);
+        upNextList.innerHTML = otherVideos
+          .map(
+            (v) => `
+            <button type="button" class="up-next-item" data-up-next-id="${v.id}" aria-label="Play video: ${v.title}">
+              <span class="up-next-thumb">
+                <img src="${v.thumbnail}" alt="${v.title}" onerror="this.src='${FALLBACK_IMG}'" />
+              </span>
+              <span class="up-next-info">
+                <span class="up-next-title">${v.title}</span>
+                <span class="up-next-dur">${v.subtitle} &middot; ${v.duration}</span>
+              </span>
+            </button>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function openVideoModal(video, triggerEl) {
+      lastFocusedTrigger = triggerEl || document.activeElement;
+      closeAllOverlays();
+      loadVideoIntoModal(video);
+      modalBackdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeModalBtn.focus();
+    }
+
+    function closeVideoModal() {
+      if (modalBackdrop.hidden) return;
+      modalStage.innerHTML = '';
+      modalBackdrop.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+        lastFocusedTrigger.focus();
+      }
+      lastFocusedTrigger = null;
+    }
+
+    if (mainPlayBtn) {
+      mainPlayBtn.addEventListener('click', () => openVideoModal(MAIN_VIDEO, mainPlayBtn));
+    }
+
+    if (relatedGrid) {
+      relatedGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-video-id]');
+        if (!card) return;
+        const vid = getVideoById(card.dataset.videoId);
+        if (vid) openVideoModal(vid, card);
+      });
+    }
+
+    if (upNextList) {
+      upNextList.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-up-next-id]');
+        if (!item) return;
+        const vid = getVideoById(item.dataset.upNextId);
+        if (vid) loadVideoIntoModal(vid);
+      });
+    }
+
+    closeModalBtn.addEventListener('click', closeVideoModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeVideoModal();
+    });
+
+    // Focus trap & Escape handling for Video Modal
+    document.addEventListener('keydown', (e) => {
+      if (modalBackdrop.hidden) return;
+      if (e.key === 'Escape') {
+        closeVideoModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = Array.from(
+          modalBackdrop.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => !el.disabled && el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10C. Customer Reviews Marquee (#reviewsSection)
+     ------------------------------------------------------------------------ */
+  const CUSTOMER_REVIEWS_ROW_1 = [
+    {
+      name: 'Ryan Patel',
+      role: 'Marketing Lead',
+      initial: 'R',
+      color: '#a7d7c5',
+      rating: 5,
+      text: 'I love how the platform remembers my preferences. Recommendations get better every visit — truly smart shopping.'
+    },
+    {
+      name: 'Sarah Thompson',
+      role: 'Project Manager',
+      initial: 'S',
+      color: '#e6b86a',
+      rating: 5,
+      text: 'Absolutely love shopping here! The product quality exceeded my expectations and delivery was lightning fast.'
+    },
+    {
+      name: 'Michael Chen',
+      role: 'Software Developer',
+      initial: 'M',
+      color: '#7fb36b',
+      rating: 5,
+      text: 'I was skeptical at first, but this store saved me hours of searching. The curated selection is a game-changer.'
+    },
+    {
+      name: 'Emily Rodriguez',
+      role: 'Data Analyst',
+      initial: 'E',
+      color: '#ea9b5f',
+      rating: 4,
+      text: 'The ability to find everything in one place is unmatched. It is like having a personal shopper 24/7.'
+    },
+    {
+      name: 'Alex Freeman',
+      role: 'Business Owner',
+      initial: 'A',
+      color: '#8f9df2',
+      rating: 5,
+      text: 'Best online shopping experience I have had. The deals are real and the checkout process is seamless.'
+    }
+  ];
+
+  const CUSTOMER_REVIEWS_ROW_2 = [
+    {
+      name: 'Tom Nguyen',
+      role: 'Freelance Designer',
+      initial: 'T',
+      color: '#e79667',
+      rating: 5,
+      text: 'The product descriptions are accurate and honest. No surprises when items arrive — exactly what was shown.'
+    },
+    {
+      name: 'Laura Kim',
+      role: 'Financial Advisor',
+      initial: 'L',
+      color: '#b2d8d0',
+      rating: 5,
+      text: 'Flash sales and exclusive deals are genuinely good. I have saved hundreds since I started shopping here.'
+    },
+    {
+      name: 'David Patel',
+      role: 'IT Consultant',
+      initial: 'D',
+      color: '#9aa4f0',
+      rating: 5,
+      text: 'I have never seen a shopping platform this user-friendly. It integrated seamlessly into my daily routine from day one.'
+    },
+    {
+      name: 'Olivia Harper',
+      role: 'Marketing Specialist',
+      initial: 'O',
+      color: '#d89ca3',
+      rating: 5,
+      text: 'This shop has boosted my gifting game tenfold. The variety and quality are spot-on and so helpful!'
+    },
+    {
+      name: 'James Carter',
+      role: 'Operations Manager',
+      initial: 'J',
+      color: '#e4c36d',
+      rating: 5,
+      text: 'The customer support and packaging are phenomenal. It understands what shoppers want and delivers every single time.'
+    }
+  ];
+
+  function createReviewCardHTML(review) {
+    const stars = '&#9733;'.repeat(review.rating) + '&#9734;'.repeat(Math.max(0, 5 - review.rating));
+    return `
+      <article class="review-card">
+        <div class="review-stars" aria-label="${review.rating} out of 5 stars">${stars}</div>
+        <p class="review-text">&ldquo;${review.text}&rdquo;</p>
+        <div class="review-author">
+          <span class="review-avatar" style="background-color:${review.color};" aria-hidden="true">${review.initial}</span>
+          <div>
+            <h3 class="review-name">${review.name}</h3>
+            <span class="review-role">${review.role}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function initReviewsMarquee() {
+    const row1 = document.getElementById('reviewsRow1');
+    const row2 = document.getElementById('reviewsRow2');
+    if (row1) {
+      const cards1 = CUSTOMER_REVIEWS_ROW_1.map(createReviewCardHTML).join('');
+      row1.innerHTML = cards1 + cards1;
+    }
+    if (row2) {
+      const cards2 = CUSTOMER_REVIEWS_ROW_2.map(createReviewCardHTML).join('');
+      row2.innerHTML = cards2 + cards2;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      11. Event Listeners
      ------------------------------------------------------------------------ */
   function bindEvents() {
@@ -2623,6 +3078,9 @@
       renderCategories();
       initHeroSlider();
       refreshAllProductViews();
+      initBentoRevealObserver();
+      initVideoSection();
+      initReviewsMarquee();
     }
     updateHeaderBadges();
     updateAccountUI();
